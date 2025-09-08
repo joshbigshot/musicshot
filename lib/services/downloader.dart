@@ -92,19 +92,19 @@ class Downloader extends GetxService {
           await downloadSongList((playlistQueue[playlistId]!).toList(),
               isPlaylist: true);
           if (Get.isRegistered<PlaylistScreenController>(
-                  tag: Key(playlistId).hashCode.toString()) &&
+              tag: Key(playlistId).hashCode.toString()) &&
               playlistQueue.containsKey(playlistId)) {
             Get.find<PlaylistScreenController>(
-                    tag: Key(playlistId).hashCode.toString())
+                tag: Key(playlistId).hashCode.toString())
                 .isDownloaded
                 .value = true;
-          } 
+          }
           // in case of album
           else if (Get.isRegistered<AlbumScreenController>(
-                  tag: Key(playlistId).hashCode.toString()) &&
+              tag: Key(playlistId).hashCode.toString()) &&
               playlistQueue.containsKey(playlistId)) {
             Get.find<AlbumScreenController>(
-                    tag: Key(playlistId).hashCode.toString())
+                tag: Key(playlistId).hashCode.toString())
                 .isDownloaded
                 .value = true;
           }
@@ -187,9 +187,9 @@ class Downloader extends GetxService {
 
     final dirPath = settingsScreenController.downloadLocationPath.string;
     final actualDownformat =
-        requiredAudioStream.audioCodec.name.contains("mp") ? "m4a" : "opus";
+    requiredAudioStream.audioCodec.name.contains("mp") ? "m4a" : "opus";
     final RegExp invalidChar =
-        RegExp(r'Container.|\/|\\|\"|\<|\>|\*|\?|\:|\!|\[|\]|\¡|\||\%');
+    RegExp(r'Container.|\/|\\|\"|\<|\>|\*|\?|\:|\!|\[|\]|\¡|\||\%');
     final songTitle = "${song.title.trim()} (${song.artist?.trim()})"
         .replaceAll(invalidChar, "");
     String filePath = "$dirPath/$songTitle.$actualDownformat";
@@ -203,7 +203,7 @@ class Downloader extends GetxService {
       if (total <= 0) return;
       songDownloadingProgress.value = ((count / total) * 100).toInt();
     }).then(
-      (value) async {
+          (value) async {
         printINFO(value.data);
 
         String? year;
@@ -256,7 +256,7 @@ class Downloader extends GetxService {
               pictures: [
                 Picture(
                     bytes: (await NetworkAssetBundle(Uri.parse((imageUrl)))
-                            .load(imageUrl))
+                        .load(imageUrl))
                         .buffer
                         .asUint8List(),
                     mimeType: MimeType.png,
@@ -270,7 +270,7 @@ class Downloader extends GetxService {
         complete.complete();
       },
     ).onError(
-      (error, stackTrace) {
+          (error, stackTrace) {
         ScaffoldMessenger.of(Get.context!).showSnackBar(snackbar(
             Get.context!, "downloadError3".tr,
             size: SanckBarSize.BIG,

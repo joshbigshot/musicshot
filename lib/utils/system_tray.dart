@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:get/get.dart';
-import 'package:harmonymusic/ui/player/player_controller.dart';
-import 'package:harmonymusic/ui/screens/Settings/settings_screen_controller.dart';
+import 'package:musicshot/ui/player/player_controller.dart';
+import 'package:musicshot/ui/screens/Settings/settings_screen_controller.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -20,7 +20,7 @@ class DesktopSystemTray extends GetxService with TrayListener {
   Future<void> initSystemTray() async {
     String path = GetPlatform.isWindows
         ? 'assets/icons/icon.ico'
-        : 'assets/icons/icon.png';
+        : 'assets/icons/icon.ico';
 
     await windowManager.ensureInitialized();
     final playerController = Get.find<PlayerController>();

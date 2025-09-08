@@ -8,9 +8,9 @@ class ContentListWidget extends StatelessWidget {
   ///ContentListWidget is used to render a section of Content like a list of Albums or Playlists in HomeScreen
   const ContentListWidget(
       {super.key,
-      this.content,
-      this.isHomeContent = true,
-      this.scrollController});
+        this.content,
+        this.isHomeContent = true,
+        this.scrollController});
 
   ///content will be of class Type AlbumContent or PlaylistContent
   final dynamic content;
@@ -38,13 +38,13 @@ class ContentListWidget extends StatelessWidget {
                 ),
                 !isHomeContent
                     ? TextButton(
-                        onPressed: () {
-                          final scrresController =
-                              Get.find<SearchResultScreenController>();
-                          scrresController.viewAllCallback(content.title);
-                        },
-                        child: Text("viewAll".tr,
-                            style: Theme.of(Get.context!).textTheme.titleSmall))
+                    onPressed: () {
+                      final scrresController =
+                      Get.find<SearchResultScreenController>();
+                      scrresController.viewAllCallback(content.title);
+                    },
+                    child: Text("viewAll".tr,
+                        style: Theme.of(Get.context!).textTheme.titleSmall))
                     : const SizedBox.shrink()
               ],
             ),
@@ -62,8 +62,8 @@ class ContentListWidget extends StatelessWidget {
                   addRepaintBoundaries: false, //on this
                   physics: const BouncingScrollPhysics(),
                   separatorBuilder: (context, index) => const SizedBox(
-                        width: 15,
-                      ),
+                    width: 15,
+                  ),
                   scrollDirection: Axis.horizontal,
                   itemCount: isAlbumContent
                       ? content.albumList.length

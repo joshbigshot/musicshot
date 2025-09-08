@@ -67,143 +67,143 @@ class Home extends StatelessWidget {
           LogicalKeySet(LogicalKeyboardKey.space): playerController.playPause
         },
         child: Obx(
-          () => Scaffold(
+              () => Scaffold(
               bottomNavigationBar: settingsScreenController
-                      .isBottomNavBarEnabled.isTrue
+                  .isBottomNavBarEnabled.isTrue
                   ? ScrollToHideWidget(
-                      isVisible: homeScreenController.isHomeSreenOnTop.isTrue &&
-                          playerController.isPanelGTHOpened.isFalse,
-                      child: const BottomNavBar())
+                  isVisible: homeScreenController.isHomeSreenOnTop.isTrue &&
+                      playerController.isPanelGTHOpened.isFalse,
+                  child: const BottomNavBar())
                   : null,
               key: playerController.homeScaffoldkey,
               endDrawer: GetPlatform.isDesktop || isWideScreen
                   ? Container(
-                      constraints: const BoxConstraints(maxWidth: 600),
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(10)),
-                        border: Border(
-                          left: BorderSide(
-                              color: Theme.of(context).colorScheme.secondary),
-                          top: BorderSide(
-                              color: Theme.of(context).colorScheme.secondary),
-                        ),
-                      ),
-                      margin: const EdgeInsets.only(
-                        top: 5,
-                        bottom: 106,
-                      ),
-                      child: SizedBox(
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: 60,
-                              child: ColoredBox(
-                                color: Theme.of(context).canvasColor,
-                                child: Center(
-                                    child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 15.0, right: 15),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                          "${playerController.currentQueue.length} ${"songs".tr}"),
-                                      Text(
-                                        "upNext".tr,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleLarge,
-                                      ),
-                                      Row(
-                                        children: [
-                                          InkWell(
-                                            onTap: () {
-                                              playerController
-                                                  .toggleQueueLoopMode();
-                                            },
-                                            child: Obx(
-                                              () => Container(
-                                                height: 30,
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 20),
-                                                decoration: BoxDecoration(
-                                                  color: playerController
-                                                          .isQueueLoopModeEnabled
-                                                          .isFalse
-                                                      ? Colors.white24
-                                                      : Colors.white
-                                                          .withOpacity(0.8),
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                ),
-                                                child: Center(
-                                                    child:
-                                                        Text("queueLoop".tr)),
+                constraints: const BoxConstraints(maxWidth: 600),
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(10)),
+                  border: Border(
+                    left: BorderSide(
+                        color: Theme.of(context).colorScheme.secondary),
+                    top: BorderSide(
+                        color: Theme.of(context).colorScheme.secondary),
+                  ),
+                ),
+                margin: const EdgeInsets.only(
+                  top: 5,
+                  bottom: 106,
+                ),
+                child: SizedBox(
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 60,
+                        child: ColoredBox(
+                          color: Theme.of(context).canvasColor,
+                          child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.only(
+                                    left: 15.0, right: 15),
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                        "${playerController.currentQueue.length} ${"songs".tr}"),
+                                    Text(
+                                      "upNext".tr,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge,
+                                    ),
+                                    Row(
+                                      children: [
+                                        InkWell(
+                                          onTap: () {
+                                            playerController
+                                                .toggleQueueLoopMode();
+                                          },
+                                          child: Obx(
+                                                () => Container(
+                                              height: 30,
+                                              padding:
+                                              const EdgeInsets.symmetric(
+                                                  horizontal: 20),
+                                              decoration: BoxDecoration(
+                                                color: playerController
+                                                    .isQueueLoopModeEnabled
+                                                    .isFalse
+                                                    ? Colors.white24
+                                                    : Colors.white
+                                                    .withOpacity(0.8),
+                                                borderRadius:
+                                                BorderRadius.circular(20),
                                               ),
+                                              child: Center(
+                                                  child:
+                                                  Text("queueLoop".tr)),
                                             ),
                                           ),
-                                          IconButton(
-                                              onPressed: () {
-                                                if (playerController
-                                                    .isShuffleModeEnabled
-                                                    .isTrue) {
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(snackbar(
-                                                          context,
-                                                          "queueShufflingDeniedMsg"
-                                                              .tr,
-                                                          size: SanckBarSize
-                                                              .BIG));
-                                                  return;
-                                                }
-                                                playerController.shuffleQueue();
-                                              },
-                                              icon: const Icon(Icons.shuffle)),
-                                          IconButton(
-                                              onPressed: () {
-                                                playerController.clearQueue();
-                                              },
-                                              icon: const Icon(
-                                                  Icons.playlist_remove)),
-                                        ],
-                                      )
-                                    ],
-                                  ),
-                                )),
-                              ),
-                            ),
-                            const Expanded(
-                              child: UpNextQueue(
-                                isQueueInSlidePanel: false,
-                              ),
-                            ),
-                          ],
+                                        ),
+                                        IconButton(
+                                            onPressed: () {
+                                              if (playerController
+                                                  .isShuffleModeEnabled
+                                                  .isTrue) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(snackbar(
+                                                    context,
+                                                    "queueShufflingDeniedMsg"
+                                                        .tr,
+                                                    size: SanckBarSize
+                                                        .BIG));
+                                                return;
+                                              }
+                                              playerController.shuffleQueue();
+                                            },
+                                            icon: const Icon(Icons.shuffle)),
+                                        IconButton(
+                                            onPressed: () {
+                                              playerController.clearQueue();
+                                            },
+                                            icon: const Icon(
+                                                Icons.playlist_remove)),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              )),
                         ),
                       ),
-                    )
+                      const Expanded(
+                        child: UpNextQueue(
+                          isQueueInSlidePanel: false,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
                   : null,
               drawerScrimColor: Colors.transparent,
               body: Obx(() => SlidingUpPanel(
-                    onPanelSlide: playerController.panellistener,
-                    controller: playerController.playerPanelController,
-                    minHeight: playerController.playerPanelMinHeight.value,
-                    maxHeight: size.height,
-                    isDraggable: !isWideScreen,
-                    onSwipeUp: () {
-                      playerController.queuePanelController.open();
-                    },
-                    panel: const Player(),
-                    body: const ScreenNavigation(),
-                    header: !isWideScreen
-                        ? InkWell(
-                            onTap: playerController.playerPanelController.open,
-                            child: const MiniPlayer(),
-                          )
-                        : const MiniPlayer(),
-                  ))),
+                onPanelSlide: playerController.panellistener,
+                controller: playerController.playerPanelController,
+                minHeight: playerController.playerPanelMinHeight.value,
+                maxHeight: size.height,
+                isDraggable: !isWideScreen,
+                onSwipeUp: () {
+                  playerController.queuePanelController.open();
+                },
+                panel: const Player(),
+                body: const ScreenNavigation(),
+                header: !isWideScreen
+                    ? InkWell(
+                  onTap: playerController.playerPanelController.open,
+                  child: const MiniPlayer(),
+                )
+                    : const MiniPlayer(),
+              ))),
         ),
       ),
     );

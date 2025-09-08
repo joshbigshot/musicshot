@@ -63,7 +63,7 @@ class QuickPicksWidget extends StatelessWidget {
                               content.songList[item],
                             ),
                           ).whenComplete(
-                              () => Get.delete<SongInfoController>());
+                                  () => Get.delete<SongInfoController>());
                         }
                       },
                       child: ListTile(
@@ -101,31 +101,31 @@ class QuickPicksWidget extends StatelessWidget {
                               builder: (context) =>
                                   SongInfoBottomSheet(content.songList[item]),
                             ).whenComplete(
-                                () => Get.delete<SongInfoController>());
+                                    () => Get.delete<SongInfoController>());
                           },
                           trailing: (GetPlatform.isDesktop)
                               ? IconButton(
-                                  splashRadius: 20,
-                                  onPressed: () {
-                                    showModalBottomSheet(
-                                      constraints:
-                                          const BoxConstraints(maxWidth: 500),
-                                      shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(10.0)),
-                                      ),
-                                      isScrollControlled: true,
-                                      context: playerController.homeScaffoldkey
-                                          .currentState!.context,
-                                      //constraints: BoxConstraints(maxHeight:Get.height),
-                                      barrierColor:
-                                          Colors.transparent.withAlpha(100),
-                                      builder: (context) => SongInfoBottomSheet(
-                                          content.songList[item]),
-                                    ).whenComplete(
+                              splashRadius: 20,
+                              onPressed: () {
+                                showModalBottomSheet(
+                                  constraints:
+                                  const BoxConstraints(maxWidth: 500),
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(10.0)),
+                                  ),
+                                  isScrollControlled: true,
+                                  context: playerController.homeScaffoldkey
+                                      .currentState!.context,
+                                  //constraints: BoxConstraints(maxHeight:Get.height),
+                                  barrierColor:
+                                  Colors.transparent.withAlpha(100),
+                                  builder: (context) => SongInfoBottomSheet(
+                                      content.songList[item]),
+                                ).whenComplete(
                                         () => Get.delete<SongInfoController>());
-                                  },
-                                  icon: const Icon(Icons.more_vert))
+                              },
+                              icon: const Icon(Icons.more_vert))
                               : null),
                     );
                   }),

@@ -3,7 +3,7 @@
     <!-- Theme applied to the Android Window while the process is starting when the OS's Dark Mode setting is off -->
     <style name="LaunchTheme" parent="Theme.SplashScreen" tools:ignore="DuplicateDefinition">
         <item name="windowSplashScreenBackground">@color/splash_screen_background_color</item>
-        <item name="windowSplashScreenAnimationDuration">500</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
         <item name="postSplashScreenTheme">@style/NormalTheme</item>
         <item name="android:windowLightStatusBar">true</item>
         <!-- API 31+ specific attributes -->

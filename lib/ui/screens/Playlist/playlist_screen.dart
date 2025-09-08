@@ -27,9 +27,9 @@ class PlaylistScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final tag = key.hashCode.toString();
     final playlistController =
-        (Get.isRegistered<PlaylistScreenController>(tag: tag))
-            ? Get.find<PlaylistScreenController>(tag: tag)
-            : Get.put(PlaylistScreenController(), tag: tag);
+    (Get.isRegistered<PlaylistScreenController>(tag: tag))
+        ? Get.find<PlaylistScreenController>(tag: tag)
+        : Get.put(PlaylistScreenController(), tag: tag);
     final size = MediaQuery.of(context).size;
     final playerController = Get.find<PlayerController>();
     final landscape = size.width > size.height;
@@ -53,58 +53,58 @@ class PlaylistScreen extends StatelessWidget {
         child: Stack(
           children: [
             Obx(
-              () => playlistController.isContentFetched.isTrue
+                  () => playlistController.isContentFetched.isTrue
                   ? Positioned(
-                      top: landscape
+                  top: landscape
+                      ? 0
+                      : -.25 * playlistController.scrollOffset.value,
+                  right: landscape ? 0 : null,
+                  child: Obx(() {
+                    final opacityValue = 1 -
+                        playlistController.scrollOffset.value /
+                            (size.width - 100);
+                    return Opacity(
+                      opacity: opacityValue < 0 ||
+                          playlistController.isSearchingOn.isTrue && !landscape
                           ? 0
-                          : -.25 * playlistController.scrollOffset.value,
-                      right: landscape ? 0 : null,
-                      child: Obx(() {
-                        final opacityValue = 1 -
-                            playlistController.scrollOffset.value /
-                                (size.width - 100);
-                        return Opacity(
-                          opacity: opacityValue < 0 ||
-                                  playlistController.isSearchingOn.isTrue && !landscape
-                              ? 0
-                              : opacityValue,
-                          child: DecoratedBox(
-                            position: DecorationPosition.foreground,
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Theme.of(context).canvasColor,
-                                  spreadRadius: 200,
-                                  blurRadius: 100,
-                                  offset: Offset(-size.height, 0),
-                                ),
-                                BoxShadow(
-                                  color: Theme.of(context).canvasColor,
-                                  spreadRadius: 200,
-                                  blurRadius: 100,
-                                  offset: Offset(
-                                      0,
-                                      landscape
-                                          ? size.height
-                                          : size.width + 80),
-                                )
-                              ],
+                          : opacityValue,
+                      child: DecoratedBox(
+                        position: DecorationPosition.foreground,
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              color: Theme.of(context).canvasColor,
+                              spreadRadius: 200,
+                              blurRadius: 100,
+                              offset: Offset(-size.height, 0),
                             ),
-                            child: CachedNetworkImage(
-                              imageUrl: Thumbnail(playlistController
-                                      .playlist.value.thumbnailUrl)
-                                  .extraHigh,
-                              fit: landscape ? BoxFit.fitHeight : BoxFit.cover,
-                              width: landscape ? null : size.width,
-                              height: landscape ? size.height : size.width,
-                            ),
-                          ),
-                        );
-                      }))
+                            BoxShadow(
+                              color: Theme.of(context).canvasColor,
+                              spreadRadius: 200,
+                              blurRadius: 100,
+                              offset: Offset(
+                                  0,
+                                  landscape
+                                      ? size.height
+                                      : size.width + 80),
+                            )
+                          ],
+                        ),
+                        child: CachedNetworkImage(
+                          imageUrl: Thumbnail(playlistController
+                              .playlist.value.thumbnailUrl)
+                              .extraHigh,
+                          fit: landscape ? BoxFit.fitHeight : BoxFit.cover,
+                          width: landscape ? null : size.width,
+                          height: landscape ? size.height : size.width,
+                        ),
+                      ),
+                    );
+                  }))
                   : SizedBox(
-                      height: size.width,
-                      width: size.width,
-                    ),
+                height: size.width,
+                width: size.width,
+              ),
             ),
             Column(
               children: [
@@ -120,7 +120,7 @@ class PlaylistScreen extends StatelessWidget {
                         SizedBox(
                           width: 50,
                           child: IconButton(
-                            tooltip: "back".tr,
+                              tooltip: "back".tr,
                               onPressed: () {
                                 Navigator.of(context).pop();
                               },
@@ -128,7 +128,7 @@ class PlaylistScreen extends StatelessWidget {
                         ),
                         Expanded(
                           child: Obx(
-                            () => Marquee(
+                                () => Marquee(
                               delay: const Duration(milliseconds: 300),
                               duration: const Duration(seconds: 5),
                               id: "${playlistController.playlist.value.title.hashCode.toString()}_appbar",
@@ -143,7 +143,7 @@ class PlaylistScreen extends StatelessWidget {
                           ),
                         ),
                         if (!playlistController
-                                .playlist.value.isCloudPlaylist &&
+                            .playlist.value.isCloudPlaylist &&
                             playlistController.isDefaultPlaylist.isFalse)
                           SizedBox(
                             width: 50,
@@ -151,7 +151,7 @@ class PlaylistScreen extends StatelessWidget {
                                 onPressed: () {
                                   showModalBottomSheet(
                                     constraints:
-                                        const BoxConstraints(maxWidth: 500),
+                                    const BoxConstraints(maxWidth: 500),
                                     shape: const RoundedRectangleBorder(
                                       borderRadius: BorderRadius.vertical(
                                           top: Radius.circular(10.0)),
@@ -161,7 +161,7 @@ class PlaylistScreen extends StatelessWidget {
                                         .currentState!
                                         .context,
                                     barrierColor:
-                                        Colors.transparent.withAlpha(100),
+                                    Colors.transparent.withAlpha(100),
                                     builder: (context) => SizedBox(
                                       height: 140,
                                       child: Column(
@@ -177,9 +177,9 @@ class PlaylistScreen extends StatelessWidget {
                                                     CreateNRenamePlaylistPopup(
                                                         renamePlaylist: true,
                                                         playlist:
-                                                            playlistController
-                                                                .playlist
-                                                                .value),
+                                                        playlistController
+                                                            .playlist
+                                                            .value),
                                               );
                                             },
                                           ),
@@ -190,26 +190,26 @@ class PlaylistScreen extends StatelessWidget {
                                               Navigator.of(context).pop();
                                               playlistController
                                                   .addNremoveFromLibrary(
-                                                      playlistController
-                                                          .playlist.value,
-                                                      add: false)
+                                                  playlistController
+                                                      .playlist.value,
+                                                  add: false)
                                                   .then((value) {
                                                 Get.nestedKey(
-                                                        ScreenNavigationSetup
-                                                            .id)!
+                                                    ScreenNavigationSetup
+                                                        .id)!
                                                     .currentState!
                                                     .pop();
                                                 ScaffoldMessenger.of(
-                                                        Get.context!)
+                                                    Get.context!)
                                                     .showSnackBar(snackbar(
-                                                        Get.context!,
-                                                        value
-                                                            ? "playlistRemovedAlert"
-                                                                .tr
-                                                            : "operationFailed"
-                                                                .tr,
-                                                        size: SanckBarSize
-                                                            .MEDIUM));
+                                                    Get.context!,
+                                                    value
+                                                        ? "playlistRemovedAlert"
+                                                        .tr
+                                                        : "operationFailed"
+                                                        .tr,
+                                                    size: SanckBarSize
+                                                        .MEDIUM));
                                               });
                                             },
                                           ),
@@ -232,7 +232,7 @@ class PlaylistScreen extends StatelessWidget {
                         maxWidth: 800,
                       ),
                       child: Obx(
-                        () => ScrollConfiguration(
+                            () => ScrollConfiguration(
                           behavior: PlaylistAlbumScrollBehaviour(),
                           child: ListView.builder(
                             addRepaintBoundaries: false,
@@ -240,12 +240,12 @@ class PlaylistScreen extends StatelessWidget {
                               top: playlistController.isSearchingOn.isTrue
                                   ? 0
                                   : landscape
-                                      ? 150
-                                      : 200,
+                                  ? 150
+                                  : 200,
                               bottom: 200,
                             ),
                             itemCount: playlistController.songList.isEmpty ||
-                                    playlistController.isContentFetched.isFalse
+                                playlistController.isContentFetched.isFalse
                                 ? 4
                                 : playlistController.songList.length + 3,
                             itemBuilder: (_, index) {
@@ -260,54 +260,54 @@ class PlaylistScreen extends StatelessWidget {
                                         children: [
                                           // Bookmark button
                                           Obx(() => (playlistController.playlist
-                                                      .value.isPipedPlaylist ||
-                                                  !playlistController.playlist
-                                                      .value.isCloudPlaylist)
+                                              .value.isPipedPlaylist ||
+                                              !playlistController.playlist
+                                                  .value.isCloudPlaylist)
                                               ? const SizedBox.shrink()
                                               : IconButton(
-                                                  tooltip: playlistController
-                                                          .isAddedToLibrary
-                                                          .isFalse
-                                                      ? "addToLibrary".tr
-                                                      : "removeFromLibrary".tr,
-                                                  splashRadius: 10,
-                                                  onPressed: () {
-                                                    final add = playlistController
-                                                        .isAddedToLibrary.isFalse;
+                                              tooltip: playlistController
+                                                  .isAddedToLibrary
+                                                  .isFalse
+                                                  ? "addToLibrary".tr
+                                                  : "removeFromLibrary".tr,
+                                              splashRadius: 10,
+                                              onPressed: () {
+                                                final add = playlistController
+                                                    .isAddedToLibrary.isFalse;
+                                                playlistController
+                                                    .addNremoveFromLibrary(
                                                     playlistController
-                                                        .addNremoveFromLibrary(
-                                                            playlistController
-                                                                .playlist.value,
-                                                            add: add)
-                                                        .then((value) {
-                                                      if (!context.mounted) {
-                                                        return;
-                                                      }
-                                      
-                                                      ScaffoldMessenger.of(
-                                                              context)
-                                                          .showSnackBar(snackbar(
-                                                              context,
-                                                              value
-                                                                  ? add
-                                                                      ? "playlistBookmarkAddAlert"
-                                                                          .tr
-                                                                      : "listBookmarkRemoveAlert"
-                                                                          .tr
-                                                                  : "operationFailed"
-                                                                      .tr,
-                                                              size: SanckBarSize
-                                                                  .MEDIUM));
-                                                    });
-                                                  },
-                                                  icon: Icon(playlistController
-                                                          .isAddedToLibrary
-                                                          .isFalse
-                                                      ? Icons.bookmark_add
-                                                      : Icons.bookmark_added))),
+                                                        .playlist.value,
+                                                    add: add)
+                                                    .then((value) {
+                                                  if (!context.mounted) {
+                                                    return;
+                                                  }
+
+                                                  ScaffoldMessenger.of(
+                                                      context)
+                                                      .showSnackBar(snackbar(
+                                                      context,
+                                                      value
+                                                          ? add
+                                                          ? "playlistBookmarkAddAlert"
+                                                          .tr
+                                                          : "listBookmarkRemoveAlert"
+                                                          .tr
+                                                          : "operationFailed"
+                                                          .tr,
+                                                      size: SanckBarSize
+                                                          .MEDIUM));
+                                                });
+                                              },
+                                              icon: Icon(playlistController
+                                                  .isAddedToLibrary
+                                                  .isFalse
+                                                  ? Icons.bookmark_add
+                                                  : Icons.bookmark_added))),
                                           // Play button
                                           IconButton(
-                                            tooltip: "play".tr,
+                                              tooltip: "play".tr,
                                               onPressed: () {
                                                 playerController.playPlayListSong(
                                                     List<MediaItem>.from(
@@ -333,17 +333,17 @@ class PlaylistScreen extends StatelessWidget {
                                               onPressed: () {
                                                 Get.find<PlayerController>()
                                                     .enqueueSongList(
-                                                        playlistController
-                                                            .songList
-                                                            .toList())
+                                                    playlistController
+                                                        .songList
+                                                        .toList())
                                                     .whenComplete(() {
                                                   if (context.mounted) {
                                                     ScaffoldMessenger.of(context)
                                                         .showSnackBar(snackbar(
-                                                            context,
-                                                            "songEnqueueAlert".tr,
-                                                            size: SanckBarSize
-                                                                .MEDIUM));
+                                                        context,
+                                                        "songEnqueueAlert".tr,
+                                                        size: SanckBarSize
+                                                            .MEDIUM));
                                                   }
                                                 });
                                               },
@@ -354,15 +354,15 @@ class PlaylistScreen extends StatelessWidget {
                                                     .titleMedium!
                                                     .color,
                                               )),
-                                      
+
                                           // Shuffle button
                                           IconButton(
                                               tooltip: "shuffle".tr,
                                               onPressed: () {
                                                 final songsToplay =
-                                                    List<MediaItem>.from(
-                                                        playlistController
-                                                            .songList);
+                                                List<MediaItem>.from(
+                                                    playlistController
+                                                        .songList);
                                                 songsToplay.shuffle();
                                                 songsToplay.shuffle();
                                                 playerController.playPlayListSong(
@@ -397,74 +397,74 @@ class PlaylistScreen extends StatelessWidget {
                                                         .toList());
                                               },
                                               icon: playlistController
-                                                      .isDownloaded.isTrue
+                                                  .isDownloaded.isTrue
                                                   ? const Icon(
-                                                      Icons.download_done)
+                                                  Icons.download_done)
                                                   : controller.playlistQueue
-                                                              .containsKey(id) &&
-                                                          controller
-                                                                  .currentPlaylistId
-                                                                  .toString() ==
-                                                              id
-                                                      ? Stack(
-                                                          children: [
-                                                            Center(
-                                                                child: Text(
-                                                                    "${controller.playlistDownloadingProgress.value}/${playlistController.songList.length}",
-                                                                    style: Theme.of(
-                                                                            context)
-                                                                        .textTheme
-                                                                        .titleMedium!
-                                                                        .copyWith(
-                                                                            fontSize:
-                                                                                10,
-                                                                            fontWeight:
-                                                                                FontWeight.bold))),
-                                                            const Center(
-                                                                child:
-                                                                    LoadingIndicator(
-                                                              dimension: 30,
-                                                            ))
-                                                          ],
-                                                        )
-                                                      : controller.playlistQueue
-                                                              .containsKey(id)
-                                                          ? const Stack(
-                                                              children: [
-                                                                Center(
-                                                                    child: Icon(
-                                                                  Icons
-                                                                      .hourglass_bottom,
-                                                                  size: 20,
-                                                                )),
-                                                                Center(
-                                                                    child:
-                                                                        LoadingIndicator(
-                                                                  dimension: 30,
-                                                                ))
-                                                              ],
-                                                            )
-                                                          : const Icon(
-                                                              Icons.download),
+                                                  .containsKey(id) &&
+                                                  controller
+                                                      .currentPlaylistId
+                                                      .toString() ==
+                                                      id
+                                                  ? Stack(
+                                                children: [
+                                                  Center(
+                                                      child: Text(
+                                                          "${controller.playlistDownloadingProgress.value}/${playlistController.songList.length}",
+                                                          style: Theme.of(
+                                                              context)
+                                                              .textTheme
+                                                              .titleMedium!
+                                                              .copyWith(
+                                                              fontSize:
+                                                              10,
+                                                              fontWeight:
+                                                              FontWeight.bold))),
+                                                  const Center(
+                                                      child:
+                                                      LoadingIndicator(
+                                                        dimension: 30,
+                                                      ))
+                                                ],
+                                              )
+                                                  : controller.playlistQueue
+                                                  .containsKey(id)
+                                                  ? const Stack(
+                                                children: [
+                                                  Center(
+                                                      child: Icon(
+                                                        Icons
+                                                            .hourglass_bottom,
+                                                        size: 20,
+                                                      )),
+                                                  Center(
+                                                      child:
+                                                      LoadingIndicator(
+                                                        dimension: 30,
+                                                      ))
+                                                ],
+                                              )
+                                                  : const Icon(
+                                                  Icons.download),
                                             );
                                           }),
-                                      
+
                                           if (playlistController
                                               .isAddedToLibrary.isTrue)
                                             IconButton(
                                                 tooltip:
-                                                    "syncPlaylistSongs".tr,
+                                                "syncPlaylistSongs".tr,
                                                 onPressed: () {
                                                   playlistController
                                                       .syncPlaylistSongs();
                                                 },
                                                 icon:
-                                                    const Icon(Icons.cloud_sync)),
+                                                const Icon(Icons.cloud_sync)),
                                           if (playlistController
                                               .playlist.value.isPipedPlaylist)
                                             IconButton(
                                                 tooltip:
-                                                    "blacklistPipedPlaylist".tr,
+                                                "blacklistPipedPlaylist".tr,
                                                 icon: const Icon(
                                                   Icons.block,
                                                   size: 20,
@@ -472,29 +472,29 @@ class PlaylistScreen extends StatelessWidget {
                                                 splashRadius: 10,
                                                 onPressed: () {
                                                   Get.nestedKey(
-                                                          ScreenNavigationSetup
-                                                              .id)!
+                                                      ScreenNavigationSetup
+                                                          .id)!
                                                       .currentState!
                                                       .pop();
                                                   Get.find<
-                                                          LibraryPlaylistsController>()
+                                                      LibraryPlaylistsController>()
                                                       .blacklistPipedPlaylist(
-                                                          playlistController
-                                                              .playlist.value);
+                                                      playlistController
+                                                          .playlist.value);
                                                   ScaffoldMessenger.of(
-                                                          Get.context!)
+                                                      Get.context!)
                                                       .showSnackBar(snackbar(
-                                                          Get.context!,
-                                                          "playlistBlacklistAlert"
-                                                              .tr,
-                                                          size: SanckBarSize
-                                                              .MEDIUM));
+                                                      Get.context!,
+                                                      "playlistBlacklistAlert"
+                                                          .tr,
+                                                      size: SanckBarSize
+                                                          .MEDIUM));
                                                 }),
                                           if (playlistController
                                               .playlist.value.isCloudPlaylist)
                                             IconButton(
                                               tooltip:
-                                                  "sharePlaylist".tr,
+                                              "sharePlaylist".tr,
                                               visualDensity: const VisualDensity(
                                                 vertical: -3,
                                               ),
@@ -508,15 +508,15 @@ class PlaylistScreen extends StatelessWidget {
                                                 } else {
                                                   final isPlaylistIdPrefixAvlbl =
                                                       content.playlistId
-                                                              .substring(0, 2) ==
+                                                          .substring(0, 2) ==
                                                           "VL";
                                                   String url =
                                                       "https://youtube.com/playlist?list=";
-                                      
+
                                                   url = isPlaylistIdPrefixAvlbl
                                                       ? url +
-                                                          content.playlistId
-                                                              .substring(2)
+                                                      content.playlistId
+                                                          .substring(2)
                                                       : url + content.playlistId;
                                                   Share.share(url);
                                                 }
@@ -545,7 +545,7 @@ class PlaylistScreen extends StatelessWidget {
 
                                 return AnimatedBuilder(
                                   animation:
-                                      playlistController.animationController,
+                                  playlistController.animationController,
                                   builder: (context, child) {
                                     return SizedBox(
                                       height: playlistController
@@ -562,11 +562,11 @@ class PlaylistScreen extends StatelessWidget {
                                         left: 25.0, bottom: 10, right: 30),
                                     child: Column(
                                       crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      CrossAxisAlignment.start,
                                       children: [
                                         Marquee(
                                           delay:
-                                              const Duration(milliseconds: 300),
+                                          const Duration(milliseconds: 300),
                                           duration: const Duration(seconds: 5),
                                           id: title.hashCode.toString(),
                                           child: Text(
@@ -582,12 +582,12 @@ class PlaylistScreen extends StatelessWidget {
                                         ),
                                         Padding(
                                           padding:
-                                              const EdgeInsets.only(top: 8.0),
+                                          const EdgeInsets.only(top: 8.0),
                                           child: Marquee(
                                             delay: const Duration(
                                                 milliseconds: 300),
                                             duration:
-                                                const Duration(seconds: 5),
+                                            const Duration(seconds: 5),
                                             id: description.hashCode.toString(),
                                             child: Text(
                                               description ?? "playlist".tr,
@@ -605,82 +605,82 @@ class PlaylistScreen extends StatelessWidget {
                               } else if (index == 2) {
                                 return SizedBox(
                                     height:
-                                        playlistController.isSearchingOn.isTrue
-                                            ? 60
-                                            : 40,
+                                    playlistController.isSearchingOn.isTrue
+                                        ? 60
+                                        : 40,
                                     child: Padding(
                                       padding: const EdgeInsets.only(
                                           left: 15.0, right: 10),
                                       child: Obx(
-                                        () => SortWidget(
+                                            () => SortWidget(
                                           tag: playlistController
                                               .playlist.value.playlistId,
                                           screenController: playlistController,
                                           isSearchFeatureRequired: true,
                                           isPlaylistRearrageFeatureRequired: !playlistController
-                                                  .playlist
-                                                  .value
-                                                  .isCloudPlaylist &&
+                                              .playlist
+                                              .value
+                                              .isCloudPlaylist &&
                                               playlistController.playlist.value
-                                                      .playlistId !=
+                                                  .playlistId !=
                                                   "LIBRP" &&
                                               playlistController.playlist.value
-                                                      .playlistId !=
+                                                  .playlistId !=
                                                   "SongDownloads" &&
                                               playlistController.playlist.value
-                                                      .playlistId !=
+                                                  .playlistId !=
                                                   "SongsCache",
                                           isSongDeletetioFeatureRequired:
-                                              !playlistController.playlist.value
-                                                  .isCloudPlaylist,
+                                          !playlistController.playlist.value
+                                              .isCloudPlaylist,
                                           itemCountTitle:
-                                              "${playlistController.songList.length}",
+                                          "${playlistController.songList.length}",
                                           itemIcon: Icons.music_note,
                                           titleLeftPadding: 9,
                                           requiredSortTypes:
-                                              buildSortTypeSet(false, true),
+                                          buildSortTypeSet(false, true),
                                           onSort: playlistController.onSort,
                                           onSearch: playlistController.onSearch,
                                           onSearchClose:
-                                              playlistController.onSearchClose,
+                                          playlistController.onSearchClose,
                                           onSearchStart:
-                                              playlistController.onSearchStart,
+                                          playlistController.onSearchStart,
                                           startAdditionalOperation:
-                                              playlistController
-                                                  .startAdditionalOperation,
+                                          playlistController
+                                              .startAdditionalOperation,
                                           selectAll:
-                                              playlistController.selectAll,
+                                          playlistController.selectAll,
                                           performAdditionalOperation:
-                                              playlistController
-                                                  .performAdditionalOperation,
+                                          playlistController
+                                              .performAdditionalOperation,
                                           cancelAdditionalOperation:
-                                              playlistController
-                                                  .cancelAdditionalOperation,
+                                          playlistController
+                                              .cancelAdditionalOperation,
                                         ),
                                       ),
                                     ));
                               } else if (playlistController
-                                      .isContentFetched.isFalse ||
+                                  .isContentFetched.isFalse ||
                                   playlistController.songList.isEmpty) {
                                 return SizedBox(
                                   height: 300,
                                   child: Center(
                                     child: playlistController
-                                            .isContentFetched.isFalse
+                                        .isContentFetched.isFalse
                                         ? const LoadingIndicator()
                                         : Text(
-                                            "emptyPlaylist".tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleSmall,
-                                          ),
+                                      "emptyPlaylist".tr,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall,
+                                    ),
                                   ),
                                 );
                               }
 
                               return Padding(
                                 padding:
-                                    const EdgeInsets.only(left: 20.0, right: 5),
+                                const EdgeInsets.only(left: 20.0, right: 5),
                                 child: SongListTile(
                                   onTap: () {
                                     playerController.playPlayListSong(

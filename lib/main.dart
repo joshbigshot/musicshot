@@ -48,12 +48,12 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         translations: Languages(),
         locale:
-            Locale(Hive.box("AppPrefs").get('currentAppLanguageCode') ?? "en"),
+        Locale(Hive.box("AppPrefs").get('currentAppLanguageCode') ?? "en"),
         fallbackLocale: const Locale("en"),
         builder: (context, child) {
           final mQuery = MediaQuery.of(context);
           final scale =
-              mQuery.textScaler.clamp(minScaleFactor: 1.0, maxScaleFactor: 1.1);
+          mQuery.textScaler.clamp(minScaleFactor: 1.0, maxScaleFactor: 1.1);
           return Stack(
             children: [
               GetX<ThemeController>(
@@ -103,7 +103,7 @@ initHive() async {
   String applicationDataDirectoryPath;
   if (GetPlatform.isDesktop) {
     applicationDataDirectoryPath =
-        "${(await getApplicationSupportDirectory()).path}/db";
+    "${(await getApplicationSupportDirectory()).path}/db";
   } else {
     applicationDataDirectoryPath =
         (await getApplicationDocumentsDirectory()).path;

@@ -35,8 +35,8 @@ class AnimatedScreenTransition extends StatelessWidget {
     }
     return PageTransitionSwitcher(
       duration: horizontalTransition
-          ? const Duration(milliseconds: 400)
-          : const Duration(milliseconds: 450),
+          ? const Duration(milliseconds: 100)
+          : const Duration(milliseconds: 150),
       transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
         return DualTransitionBuilder(
           animation: primaryAnimation,

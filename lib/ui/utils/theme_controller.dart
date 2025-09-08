@@ -21,8 +21,8 @@ class ThemeController extends GetxController {
     systemBrightness =
         WidgetsBinding.instance.platformDispatcher.platformBrightness;
 
-    primaryColor.value =
-        Color(Hive.box('appPrefs').get("themePrimaryColor") ?? 4278199603);
+    primaryColor.value = Color.fromARGB(220, 51, 9, 92); // púrpura material
+    Hive.box('appPrefs').put("themePrimaryColor", Color.fromARGB(220, 51, 9, 92));
 
     changeThemeModeType(
         ThemeType.values[Hive.box('appPrefs').get("themeModeType") ?? 0]);
@@ -304,7 +304,7 @@ class ThemeController extends GetxController {
               cursorColor: Colors.grey[400],
               selectionColor: Colors.grey[400],
               selectionHandleColor: Colors.grey[400]),
-          dialogTheme: DialogTheme(backgroundColor: Colors.grey[200]),
+          dialogTheme: DialogThemeData(backgroundColor: Colors.grey[200]),
           inputDecorationTheme: const InputDecorationTheme(
               focusColor: Colors.black,
               focusedBorder: UnderlineInputBorder(

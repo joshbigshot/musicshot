@@ -1,4 +1,4 @@
-package com.anandnet.harmonymusic
+package com.joshbigshot.musicshot
 
 import android.os.Build
 import androidx.annotation.Keep

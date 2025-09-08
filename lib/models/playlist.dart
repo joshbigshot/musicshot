@@ -37,13 +37,15 @@ class Playlist {
   final String? songCount;
   final bool isCloudPlaylist;
   static const thumbPlaceholderUrl =
-      "https://raw.githubusercontent.com/anandnet/Harmony-Music/refs/heads/main/playlist_placeholder.png";
+      "https://raw.githubusercontent.com/BIBIBIGSHOT/bigshotfiles/main/assets/images/playlist_placeholder.png";
+
+  static const thumbPlaceholderAsset = "assets/images/playlist_placeholder.png";
 
   factory Playlist.fromJson(Map<dynamic, dynamic> json) => Playlist(
       title: json["title"],
       playlistId: json["playlistId"] ?? json["browseId"],
       thumbnailUrl: (json["thumbnails"][0]["url"]).isEmpty
-          ? Thumbnail(thumbPlaceholderUrl).extraHigh
+          ? thumbPlaceholderAsset
           : Thumbnail(json["thumbnails"][0]["url"]).extraHigh,
       description: json["description"] ?? "Playlist",
       songCount: json['itemCount'],

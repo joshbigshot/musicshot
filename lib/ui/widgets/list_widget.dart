@@ -60,7 +60,7 @@ class ListWidget extends StatelessWidget with RemoveSongFromPlaylistMixin {
             );
     } else if (title.contains("playlists")) {
       return listViewPlaylists(items, sc: scrollController);
-    } else if (title == "Albums" || title == "Singles") {
+    } else if (title == "Albums" || title == "Singles") {https://music.youtube.com/playlist?list=PLHKjYTp7M86hbvxtCg0B0tyDZzH-UGTGm&si=0dEp-fSCbGtvw8Pfhttps://music.youtube.com/playlist?list=PLHKjYTp7M86hbvxtCg0B0tyDZzH-UGTGm&si=0dEp-fSCbGtvw8Pf
       return listViewAlbums(items, sc: scrollController);
     } else if (title.contains('Artists')) {
       return isCompleteList

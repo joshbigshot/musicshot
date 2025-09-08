@@ -69,13 +69,13 @@ class HomeScreenController extends GetxController {
           title: quickPicksType);
       middleContent.value = middleContentData
           .map((e) => e["type"] == "Album Content"
-              ? AlbumContent.fromJson(e)
-              : PlaylistContent.fromJson(e))
+          ? AlbumContent.fromJson(e)
+          : PlaylistContent.fromJson(e))
           .toList();
       fixedContent.value = fixedContentData
           .map((e) => e["type"] == "Album Content"
-              ? AlbumContent.fromJson(e)
-              : PlaylistContent.fromJson(e))
+          ? AlbumContent.fromJson(e)
+          : PlaylistContent.fromJson(e))
           .toList();
       isContentFetched.value = true;
       printINFO("Loaded from offline db");
@@ -94,7 +94,7 @@ class HomeScreenController extends GetxController {
       List middleContentTemp = [];
       final homeContentListMap = await _musicServices.getHome(
           limit:
-              Get.find<SettingsScreenController>().noOfHomeScreenContent.value);
+          Get.find<SettingsScreenController>().noOfHomeScreenContent.value);
       if (contentType == "TR") {
         final index = homeContentListMap
             .indexWhere((element) => element['title'] == "Trending");
@@ -105,7 +105,7 @@ class HomeScreenController extends GetxController {
         } else if (index == -1) {
           List charts = await _musicServices.getCharts();
           final con =
-              charts.length == 4 ? charts.removeAt(3) : charts.removeAt(2);
+          charts.length == 4 ? charts.removeAt(3) : charts.removeAt(2);
           quickPicks.value = QuickPicks(List<MediaItem>.from(con["contents"]),
               title: con['title']);
           middleContentTemp.addAll(charts);
@@ -166,8 +166,8 @@ class HomeScreenController extends GetxController {
   }
 
   List _setContentList(
-    List<dynamic> contents,
-  ) {
+      List<dynamic> contents,
+      ) {
     List contentTemp = [];
     for (var content in contents) {
       if ((content["contents"][0]).runtimeType == Playlist) {
@@ -202,8 +202,8 @@ class HomeScreenController extends GetxController {
         final index = val == "TMV"
             ? 0
             : charts.length == 4
-                ? 3
-                : 2;
+            ? 3
+            : 2;
         quickPicks_ = QuickPicks(
             List<MediaItem>.from(charts[index]["contents"]),
             title: charts[index]["title"]);

@@ -1,4 +1,4 @@
-package com.anandnet.harmonymusic
+package com.joshbigshot.musicshot
 
 import com.ryanheise.audioservice.AudioServiceActivity
 

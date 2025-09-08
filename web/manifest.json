@@ -1,6 +1,6 @@
 {
-    "name": "harmonymusic",
-    "short_name": "harmonymusic",
+    "name": "musicshot",
+    "short_name": "musicshot",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
